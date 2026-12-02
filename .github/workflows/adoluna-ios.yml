@@ -69,6 +69,7 @@ jobs:
             ./flutter/lib/generated_bridge.freezed.dart
             ./flutter/macos/Runner/bridge_generated.h
             ./flutter/ios/Runner/bridge_generated.h
+          retention-days: 1
 
   testflight:
     needs: [bridge]
@@ -231,7 +232,7 @@ jobs:
         with:
           name: adoluna-support-ios-ipa
           path: ${{ runner.temp }}/ipa/*.ipa
-          retention-days: 14
+          retention-days: 1
 
       - name: Clean up signing material
         if: always()
